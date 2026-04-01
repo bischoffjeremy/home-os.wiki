@@ -9,8 +9,7 @@
 
 **System**
 - [Installed Apps](Installed-Apps)
-- [Immutable System](Immutable-System)
-- [Building Images](Building-Images)
+- [Tips and Tricks](Tips-and-Tricks)
 
 **Development**
 - [Dev Containers](Dev-Container)

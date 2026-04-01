@@ -1,6 +1,6 @@
-# Immutable System
+# Tips and Tricks
 
-Ailurus OS is based on OSTree technology. The system image (`/usr`) is immutable. Local changes are stored as a delta.
+Ailurus OS is an immutable system based on OSTree. The system image (`/usr`) is read-only and local changes are stored as a delta. Here are useful commands for day-to-day management.
 
 ---
 

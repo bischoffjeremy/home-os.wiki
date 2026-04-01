@@ -11,18 +11,5 @@ Built with BlueBuild, automatically deployed via GitHub Actions.
 - [Getting Started](Getting-Started) -- Step-by-step: pull or build the image, create a bootable disk, first login
 - [Installed Apps](Installed-Apps) -- Pre-installed Flatpaks and tools
 - [Dev Containers](Dev-Container) -- Open-source development environments (free for everyone)
-- [Immutable System](Immutable-System) -- OSTree management, updates, rollback
-- [Building Images](Building-Images) -- Building ISO and QCOW2 locally
+- [Tips and Tricks](Tips-and-Tricks) -- Useful commands for working with an immutable OS
 - [Troubleshooting](Troubleshooting) -- Common issues and solutions
-
----
-
-## Features
-
-- Swiss keyboard layout (console + X11/Wayland)
-- systemd-sysusers user (`fedora`)
-- Persistent `/var/home`
-- System-wide Flatpaks (Brave, VS Code, Obsidian, etc.)
-- Root login enabled
-- bootc/Silverblue compliant
-- Automatic image builds via GitHub Actions
