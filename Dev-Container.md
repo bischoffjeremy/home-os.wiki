@@ -1,6 +1,8 @@
 # Dev Containers
 
-Ailurus OS uses Distrobox to provide isolated development environments as toolbox containers. Container images are automatically built via GitHub Actions and published to `ghcr.io`.
+This project includes open-source Distrobox dev containers, developed and maintained as part of Ailurus OS. They are free to use by anyone -- no Ailurus OS installation required. Just pull the image and create a Distrobox container.
+
+All images are automatically built via GitHub Actions and published to `ghcr.io`.
 
 ---
 

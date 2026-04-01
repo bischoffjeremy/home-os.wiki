@@ -8,9 +8,9 @@ Built with BlueBuild, automatically deployed via GitHub Actions.
 
 ## Contents
 
-- [Getting Started](Getting-Started) -- Installation and first login
+- [Getting Started](Getting-Started) -- Step-by-step: pull or build the image, create a bootable disk, first login
 - [Installed Apps](Installed-Apps) -- Pre-installed Flatpaks and tools
-- [Dev Containers](Dev-Container) -- Development environments via Distrobox
+- [Dev Containers](Dev-Container) -- Open-source development environments (free for everyone)
 - [Immutable System](Immutable-System) -- OSTree management, updates, rollback
 - [Building Images](Building-Images) -- Building ISO and QCOW2 locally
 - [Troubleshooting](Troubleshooting) -- Common issues and solutions
