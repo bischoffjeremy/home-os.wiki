@@ -1,0 +1,78 @@
+# Dev Containers
+
+Ailurus OS uses Distrobox to provide isolated development environments as toolbox containers. Container images are automatically built via GitHub Actions and published to `ghcr.io`.
+
+---
+
+## dev-general
+
+General-purpose development environment with Python, Node.js (NVM), Podman/Docker CLI and VS Code.
+
+```bash
+distrobox create --name dev-general --image ghcr.io/bischoffjeremy/dev-general:latest
+distrobox enter dev-general
+```
+
+Export VS Code as a host application:
+
+```bash
+distrobox enter dev-general -- distrobox-export --app code
+```
+
+### Included Tools
+
+- Python 3, pip, UV
+- Node.js (via NVM)
+- Podman, Docker CLI
+- git, curl, wget, jq
+- ripgrep, fd, bat
+- gh (GitHub CLI), ShellCheck
+- VS Code
+
+---
+
+## dev-docs
+
+Documentation environment with LaTeX, LibreOffice and Pandoc.
+
+```bash
+distrobox create --name dev-docs --image ghcr.io/bischoffjeremy/dev-docs:latest
+distrobox enter dev-docs
+```
+
+### Included Tools
+
+- TeX Live (Full)
+- latexmk, biber
+- Pandoc
+- LibreOffice (Writer, Calc, Impress)
+- poppler-utils
+
+---
+
+## dev-media
+
+Creative environment for graphics, video and audio.
+
+```bash
+distrobox create --name dev-media --image ghcr.io/bischoffjeremy/dev-media:latest
+distrobox enter dev-media
+```
+
+### Included Tools
+
+| Category | Tools |
+|----------|-------|
+| Graphics and Design | GIMP, Inkscape, Krita, darktable |
+| Video and Audio | Kdenlive, Blender, Audacity |
+| CLI Tools | ffmpeg, ImageMagick, exiftool |
+
+---
+
+## Creating a New Container
+
+Add a new container under `devcontainer/<name>/`:
+
+1. Create a `Containerfile` (base: `registry.fedoraproject.org/fedora-toolbox:latest`)
+2. Add a GitHub Actions workflow at `.github/workflows/build-devcontainer-<name>.yml`
+3. Push -- the build starts automatically
