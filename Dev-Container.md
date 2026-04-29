@@ -76,7 +76,7 @@ distrobox enter dev-media
 Kali-basierter MCP-Server für Penetration Testing. Läuft als HTTP-Service – kein `exec`-Befehl nötig, direkt über Port 5000 erreichbar.
 
 ```bash
-podman run -d --name dev-pentest -p 5000:5000 ghcr.io/bischoffjeremy/dev-pentest:latest
+podman run -d --name dev-pentest -p 6000:6000 ghcr.io/bischoffjeremy/dev-pentest:latest
 ```
 
 Oder mit Compose:
@@ -89,7 +89,7 @@ podman compose up -d
 Nach dem Start ist der MCP-Server erreichbar unter:
 
 ```
-http://localhost:5000/mcp
+http://localhost:6000/mcp
 ```
 
 Für Claude Desktop die mitgelieferte `claude_desktop_config.json` verwenden:
@@ -99,7 +99,7 @@ Für Claude Desktop die mitgelieferte `claude_desktop_config.json` verwenden:
   "mcpServers": {
     "kali": {
       "type": "http",
-      "url": "http://localhost:5000/mcp"
+      "url": "http://localhost:6000/mcp"
     }
   }
 }
