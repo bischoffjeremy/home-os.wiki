@@ -73,26 +73,22 @@ distrobox enter dev-media
 
 ## dev-pentest
 
-Kali-basierter MCP-Server für Penetration Testing. Läuft als HTTP-Service – kein `exec`-Befehl nötig, direkt über Port 5000 erreichbar.
+Kali Linux-based MCP server for penetration testing. The container runs the Kali REST API internally -- MCP clients connect via stdio using `podman exec`.
 
 ```bash
 podman run -d --name dev-pentest ghcr.io/bischoffjeremy/dev-pentest:latest
 ```
 
-Oder mit Compose:
+Or with Compose:
 
 ```bash
 cd devcontainer/dev-pentest
 podman compose up -d
 ```
 
-Nach dem Start den MCP-Client über stdio verbinden:
+### VS Code
 
-```bash
-podman exec -i dev-pentest mcp-server --server http://localhost:5000
-```
-
-Für VS Code die `mcp.json` so konfigurieren:
+Add to your `mcp.json`:
 
 ```json
 {
@@ -106,7 +102,9 @@ Für VS Code die `mcp.json` so konfigurieren:
 }
 ```
 
-Für Claude Desktop die mitgelieferte `claude_desktop_config.json` verwenden:
+### Claude Desktop
+
+Use the included `claude_desktop_config.json`:
 
 ```json
 {
@@ -118,6 +116,11 @@ Für Claude Desktop die mitgelieferte `claude_desktop_config.json` verwenden:
   }
 }
 ```
+
+### Included Tools
+
+- `mcp-kali-server` (Kali Linux MCP toolset)
+- nmap, nikto, sqlmap, hydra, john and more (via `mcp-kali-server` dependencies)
 
 ### Included Tools
 
