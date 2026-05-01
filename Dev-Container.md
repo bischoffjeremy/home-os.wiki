@@ -73,10 +73,10 @@ distrobox enter dev-media
 
 ## dev-pentest
 
-Kali Linux-based MCP server for penetration testing. The container runs the Kali REST API internally -- MCP clients connect via stdio using `podman exec`.
+Kali Linux-based MCP server for penetration testing. The container exposes the MCP endpoint via HTTP (streamable-http transport) on port 8080.
 
 ```bash
-podman run -d --name dev-pentest ghcr.io/bischoffjeremy/dev-pentest:latest
+podman run -d --name dev-pentest -p 8080:8080 ghcr.io/bischoffjeremy/dev-pentest:latest
 ```
 
 Or with Compose:
@@ -94,9 +94,7 @@ Add to your `mcp.json`:
 {
   "servers": {
     "kali": {
-      "type": "stdio",
-      "command": "podman",
-      "args": ["exec", "-i", "dev-pentest", "mcp-server", "--server", "http://localhost:5000"]
+      "url": "http://localhost:8080/mcp"
     }
   }
 }
@@ -110,8 +108,7 @@ Use the included `claude_desktop_config.json`:
 {
   "mcpServers": {
     "kali": {
-      "command": "podman",
-      "args": ["exec", "-i", "dev-pentest", "mcp-server", "--server", "http://localhost:5000"]
+      "url": "http://localhost:8080/mcp"
     }
   }
 }
