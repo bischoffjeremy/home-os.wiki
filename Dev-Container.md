@@ -85,7 +85,7 @@ podman run -d --name dev-pentest -p 8080:8080 ghcr.io/bischoffjeremy/dev-pentest
 
 Toolbox for Citrix Workspace App (ICAClient). Provides a fully automated installation of the official Citrix Workspace app for Linux without requiring manual EULA acceptance.
 
-The container automatically fetches the latest RPM during build using the signed download URL embedded in the Citrix page.
+The container automatically fetches the latest tarball during build using the signed download URL embedded in the Citrix download page.
 
 ```bash
 distrobox create --name dev-citrix --image ghcr.io/bischoffjeremy/dev-citrix:latest
@@ -94,30 +94,22 @@ distrobox enter dev-citrix
 
 ### Usage
 
-Start a Citrix connection (automatically uses the newest `.ica` file from `~/Downloads`):
+Export the Citrix Workspace App to the host so it appears as a regular application:
 
 ```bash
-wfica.sh
+distrobox enter dev-citrix -- distrobox-export --app wfica.sh
 ```
 
-Or specify a file explicitly:
-
-```bash
-wfica.sh /path/to/your/connection.ica
-```
+On first launch it will ask for your Citrix Gateway / StoreFront URL.
 
 ### Included Tools
 
 - Citrix Workspace app 26.x (ICAClient)
-- `wfica.sh` helper script for quick .ica launching
-- All required runtime libraries (WebKit, X11, NSS, etc.)
+- `wfica.sh` helper script to launch the selfservice UI
+- All required runtime libraries (WebKit2GTK 4.0, X11, etc.)
 - Automatic SSL certificate bundle fix for Citrix gateways
 
-### Notes
-
-- `.ica` files are short-lived (usually 5–10 minutes). Re-download from the browser if a connection fails.
-- For browser integration on the host, configure Firefox to open `.ica` files with:
-  `/usr/bin/distrobox enter -n dev-citrix -- /usr/local/bin/wfica.sh` (adjust for toolbox/distrobox).
+---
 
 Or with Compose:
 
