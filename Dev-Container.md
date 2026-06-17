@@ -66,7 +66,7 @@ distrobox enter dev-media
 | Category | Tools |
 |----------|-------|
 | Graphics and Design | GIMP, Inkscape, Krita, darktable |
-| Video and Audio | Kdenlive, Blender, Audacity |
+| Video and Audio | Kdenlive, Blender, Audacity, OBS Studio |
 | CLI Tools | ffmpeg, ImageMagick, exiftool |
 
 ---
