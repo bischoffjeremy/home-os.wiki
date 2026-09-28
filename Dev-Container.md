@@ -115,13 +115,7 @@ On first launch it will ask for your Citrix Gateway / StoreFront URL.
 
 Ubuntu 22.04 box for Cisco Packet Tracer (CCNA practice). Packet Tracer is **not** in the image: it can only be downloaded with a NetAcad login and may not be redistributed. The box uses its own home (`~/.local/share/distrobox-homes/dev-ccna`), so Packet Tracer files stay out of your home.
 
-1. Download Packet Tracer (**Ubuntu 64 bit, .deb**) from [netacad.com](https://www.netacad.com) to `~/Downloads`
-2. Run `devcontainer/dev-ccna/setup.sh` in a normal terminal on the host. It creates the box, installs the newest .deb (accept the EULA in the terminal) and downloads the [PTBuilder](https://github.com/kimmknight/PTBuilder) script module into the box home
-3. Start: `distrobox enter dev-ccna -- packettracer`, or export the app with DistroShelf. Multi-user: no
-4. Login: the box has no browser. In the login window under *Advanced Settings*, check **Use internal web browser for Cisco Networking Academy login**
-5. PTBuilder: *Extensions → Scripting → Configure PT Script Modules → Add...* → `Builder.pts`
-
-New Packet Tracer version: download the new .deb and run `setup.sh` again.
+Setup (download the .deb, run `setup.sh`, login, add the bridge module): see [`devcontainer/dev-ccna/README.md`](https://github.com/bischoffjeremy/home-os/blob/master/devcontainer/dev-ccna/README.md).
 
 ---
 
