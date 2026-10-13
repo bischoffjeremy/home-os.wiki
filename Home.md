@@ -8,7 +8,7 @@ Built with BlueBuild, automatically deployed via GitHub Actions.
 
 ## Contents
 
-- [Getting Started](Getting-Started) -- Step-by-step: pull or build the image, create a bootable disk, first login
+- [Getting Started](Getting-Started) -- Step-by-step: install Aurora, switch to the signed image, first steps
 - [Installed Apps](Installed-Apps) -- Pre-installed Flatpaks and tools
 - [Dev Containers](Dev-Container) -- Open-source development environments (free for everyone)
 - [Tips and Tricks](Tips-and-Tricks) -- Useful commands for working with an immutable OS

@@ -67,20 +67,18 @@ rpm-ostree cleanup -p
 
 ## Rebase to a New Image
 
-Switch to a different container image:
+Switch back to the signed Ailurus OS image (e.g. after testing another image):
 
 ```bash
-sudo rpm-ostree rebase ghcr.io/bischoffjeremy/home-os:latest
+sudo rpm-ostree rebase ostree-image-signed:docker://ghcr.io/bischoffjeremy/os-base:latest
 reboot
 ```
+
+Coming from a system without the Ailurus signing key (e.g. plain Aurora), rebase to `ostree-unverified-registry:ghcr.io/bischoffjeremy/os-base:latest` first, see [Getting Started](Getting-Started#step-2-switch-to-ailurus-os).
 
 ## Clear a Stuck Update
 
 If an update is stuck in staged state:
-
-```bash
-rpm-ostree cleanup -m
-```
 
 ```bash
 rpm-ostree cleanup -m
